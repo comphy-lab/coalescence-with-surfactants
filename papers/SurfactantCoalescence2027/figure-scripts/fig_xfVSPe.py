@@ -3,15 +3,17 @@
 
 x_f is the largest neck position x0(t) over the outputs with 0 <= t <= 100
 (``reduce_campaign.py``). The neck is the local minimum of h closest to x = 0 among the
-minima whose prominence exceeds 1 % of the height range
-(``coalescence_surfactants.analysis.neck``). x_f is a maximum over this window only; the
-reduced data do not record whether x0 is still rising at t = 100, so no point is marked
-as limited by the window. The black line is a least-squares fit of log(x_f/beta) against
-log Pe to every point with 1 <= Pe <= 10, all beta pooled (``results.low_pe_fit``): a fit
-to these data, not a scaling law. ``make results`` writes its coefficients to
-output/results.json (key ``xf.low_pe_fit``). The archived values in
-data/published/xf_vs_Pe.csv are a reference copy and are not plotted. Panel (a) of the
-manuscript figure is a hand-drawn definition sketch and is not produced.
+minima whose prominence is at least 1 % of the height range, and x0 = 0 when there is no
+such minimum (``coalescence_surfactants.analysis.neck``). x_f is a maximum over this
+window only. xf.csv records x_f and the time t_f at which it is first attained; a t_f
+before t = 100 leaves open whether x0 held its maximum to the end of the window or
+receded, so no point is marked as limited by the window. The black line is a
+least-squares fit of log(x_f/beta) against log Pe to every point with 1 <= Pe <= 10,
+all beta pooled (``results.low_pe_fit``): a fit to these data, not a scaling law.
+``make results`` writes its coefficients to output/results.json (key
+``xf.low_pe_fit``). The archived values in data/published/xf_vs_Pe.csv are a reference
+copy and are not plotted. Panel (a) of the manuscript figure is a hand-drawn definition
+sketch and is not produced.
 """
 
 import numpy as np

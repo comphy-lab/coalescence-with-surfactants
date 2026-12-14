@@ -42,11 +42,13 @@ For each comparison it computes, with \(a\) the variant and \(b\) the baseline:
 
 - for \(h_0(t)\) and \(x_0(t)\), both interpolated linearly onto 200 equally spaced
   times spanning the interval covered by both runs: the RMS of \(a - b\) and the maximum
-  of \(|a - b|\), each divided by the RMS of \(b\) and given in per cent;
+  of \(|a - b|\), each divided by the RMS of \(b\) plus \(10^{-10}\) and given in per
+  cent;
 - \(|a - b|/|b|\) in per cent for the maximum excursion \(x_f = \max_t x_0\) and, at
   each run's last output, for the surfactant front position (the first node right of the
   neck with \(\Gamma < 10^{-3}\)) and for \(\max|\partial_x\Gamma|\) over \(|x| \le 1\);
-  a quantity that is undefined in either run gives NaN.
+  the result is NaN when the quantity is undefined in either run or the baseline value
+  is zero.
 
 The neck is the prominent local minimum of \(h\) closest to \(x = 0\)
 (`coalescence_surfactants.analysis.neck`). The results are written as a CSV table with
