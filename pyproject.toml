@@ -1,0 +1,25 @@
+[project]
+name = "coalescence-with-surfactants"
+version = "0.1.0"
+description = "Lubrication FEM for sessile-drop coalescence with an insoluble surfactant"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy>=1.24.4",
+    "scipy>=1.10.1",
+    "matplotlib>=3.7.5",
+    "pandas>=2.0",
+    "pyoomph",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+pyoomph = { git = "https://github.com/comphy-lab/pyoomph", rev = "daf24dd53fd50ba1eab60d9804075548a6802792" }
+
+[dependency-groups]
+pyoomph-build = [
+    "nanobind==2.9.2",
+    "scikit-build-core==0.11.6",
+]
