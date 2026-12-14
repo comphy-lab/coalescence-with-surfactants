@@ -1,0 +1,8 @@
+{
+ "component_commit": "bebb3b1ba9828a6affa3abf1deb9cba8e6d431eb",
+ "excluded": {
+  "b0.5-peinf-th20": "check run did not reach its declared stop time"
+ },
+ "pyoomph_commit": "daf24dd53fd50ba1eab60d9804075548a6802792",
+ "runs": 235
+}
