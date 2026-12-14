@@ -4,9 +4,19 @@
   "requested_time": 10.0,
   "run_id": "b0.1-pe1000-th20"
  },
+ "profiles/fig-Pe1000/b0.1-pe1000-th20_t30.csv": {
+  "output_time": 30.0,
+  "requested_time": 30.0,
+  "run_id": "b0.1-pe1000-th20"
+ },
  "profiles/fig-Pe1000/b0.5-pe1000-th20_t10.csv": {
   "output_time": 10.0,
   "requested_time": 10.0,
+  "run_id": "b0.5-pe1000-th20"
+ },
+ "profiles/fig-Pe1000/b0.5-pe1000-th20_t30.csv": {
+  "output_time": 30.0,
+  "requested_time": 30.0,
   "run_id": "b0.5-pe1000-th20"
  },
  "profiles/fig-Pe1000_snapshots/b0.1-pe1000-th20_t10.csv": {

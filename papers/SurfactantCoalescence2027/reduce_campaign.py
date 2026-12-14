@@ -50,8 +50,9 @@ PROFILES = {
                              ("b0.5-pe1000-th20", [5.0, 20.0, 80.0], (-0.45, 0.45), FULL)],
     # Wider than the plotted |x| <= 1 so that the nodes bracketing x = +-1 are kept and the
     # cancellation chi over [-1, 1] can be computed from the export.
-    "fig-Pe1000": [("b0.1-pe1000-th20", [10.0], (-1.05, 1.05), FULL),
-                   ("b0.5-pe1000-th20", [10.0], (-1.05, 1.05), FULL)],
+    # t = 30 is the time figure 7 is drawn at; t = 10 feeds the quoted-number snapshot.
+    "fig-Pe1000": [("b0.1-pe1000-th20", [10.0, 30.0], (-1.05, 1.05), FULL),
+                   ("b0.5-pe1000-th20", [10.0, 30.0], (-1.05, 1.05), FULL)],
     "fig-vorticity": [("b0.1-pe1000-th20", [30.0], (-0.35, 0.35), FULL),
                       ("b0.5-pe1000-th20", [30.0], (-0.35, 0.35), FULL)],
     "fig-shock": [("b0.1-pe1000000-th20", [10.0, 20.0], (-0.35, 0.35), FULL),
