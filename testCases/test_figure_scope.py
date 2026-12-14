@@ -7,6 +7,9 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
+
+import numpy as np
 
 PAPER = Path(__file__).resolve().parents[1] / "papers" / "SurfactantCoalescence2027"
 SCRIPTS = PAPER / "figure-scripts"
@@ -18,6 +21,17 @@ def script(name: str):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def run_main(module, **patches) -> list:
+    """Run a figure script's main() with the default arguments; return the saved figures."""
+    saved = []
+    with mock.patch.object(sys, "argv", [module.__name__]), \
+            mock.patch.object(module, "save", lambda fig, args, name: saved.append((name, fig))):
+        for attribute, value in patches.items():
+            setattr(module, attribute, value)
+        module.main()
+    return saved
 
 
 def catalogue_row(figure: int) -> str:
@@ -45,6 +59,22 @@ class Figure5Test(unittest.TestCase):
         self.assertGreater(fit["points"], 2)
         self.assertEqual(fit["pe_range"], [1.0, 10.0])
 
+    def test_main_draws_the_fit_to_the_rerun_table(self) -> None:
+        import pandas as pd
+        fig = script("fig_xfVSPe")
+        read = []
+        table = fig.table
+        saved = run_main(fig, table=lambda args, name: read.append(name) or table(args, name))
+        self.assertEqual(read, ["xf.csv"])
+        self.assertEqual([name for name, _ in saved], ["fig-xfVSPe"])
+        fit = fig.low_pe_fit(pd.read_csv(PAPER / "data" / "rerun" / "xf.csv"))
+        lines = [line for line in saved[0][1].axes[0].get_lines()
+                 if line.get_label().startswith("fit")]
+        self.assertEqual(len(lines), 1)
+        pe, y = lines[0].get_data()
+        self.assertEqual((pe.min(), pe.max()), (1.0, 10.0))
+        np.testing.assert_allclose(y, np.exp(fit["intercept"]) * pe ** fit["slope"])
+
 
 class Figure7Test(unittest.TestCase):
     def test_script_catalogue_and_data_use_one_time(self) -> None:
@@ -57,6 +87,15 @@ class Figure7Test(unittest.TestCase):
             entry = index[f"profiles/fig-Pe1000/{rid}_t{fig.TIME:g}.csv"]
             self.assertEqual(entry["run_id"], rid)
             self.assertEqual(entry["output_time"], fig.TIME)
+
+    def test_main_loads_both_profiles_at_t_30(self) -> None:
+        fig = script("fig_Pe1000")
+        calls = []
+        profile = fig.profile
+        saved = run_main(fig, profile=lambda args, figure, rid, time:
+                         calls.append((figure, rid, time)) or profile(args, figure, rid, time))
+        self.assertEqual(calls, [("fig-Pe1000", rid, 30.0) for rid, _beta in fig.CASES])
+        self.assertEqual([name for name, _ in saved], ["fig-Pe1000"])
 
 
 if __name__ == "__main__":
