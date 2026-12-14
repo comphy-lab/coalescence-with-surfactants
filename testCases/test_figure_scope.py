@@ -7,8 +7,10 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from contextlib import ExitStack
 from unittest import mock
 
+import matplotlib
 import numpy as np
 
 PAPER = Path(__file__).resolve().parents[1] / "papers" / "SurfactantCoalescence2027"
@@ -23,14 +25,25 @@ def script(name: str):
     return module
 
 
-def run_main(module, **patches) -> list:
-    """Run a figure script's main() with the default arguments; return the saved figures."""
+def run_main(case: unittest.TestCase, module, **patches) -> list:
+    """Run a figure script's main() with the default arguments and saving intercepted.
+
+    The publication style is replaced by Matplotlib's defaults so that no LaTeX is
+    needed, rcParams are restored afterwards and the saved figures are closed on cleanup.
+    """
+    import matplotlib.pyplot as plt
     saved = []
-    with mock.patch.object(sys, "argv", [module.__name__]), \
-            mock.patch.object(module, "save", lambda fig, args, name: saved.append((name, fig))):
+    with ExitStack() as stack:
+        stack.enter_context(matplotlib.rc_context())
+        stack.enter_context(mock.patch.object(sys, "argv", [module.__name__]))
+        stack.enter_context(mock.patch.object(module, "style", lambda: None))
+        stack.enter_context(mock.patch.object(
+            module, "save", lambda fig, args, name: saved.append((name, fig))))
         for attribute, value in patches.items():
-            setattr(module, attribute, value)
+            stack.enter_context(mock.patch.object(module, attribute, value))
         module.main()
+    for _name, fig in saved:
+        case.addCleanup(plt.close, fig)
     return saved
 
 
@@ -64,16 +77,21 @@ class Figure5Test(unittest.TestCase):
         fig = script("fig_xfVSPe")
         read = []
         table = fig.table
-        saved = run_main(fig, table=lambda args, name: read.append(name) or table(args, name))
+        saved = run_main(self, fig,
+                         table=lambda args, name: read.append(name) or table(args, name))
         self.assertEqual(read, ["xf.csv"])
         self.assertEqual([name for name, _ in saved], ["fig-xfVSPe"])
-        fit = fig.low_pe_fit(pd.read_csv(PAPER / "data" / "rerun" / "xf.csv"))
+        xf = pd.read_csv(PAPER / "data" / "rerun" / "xf.csv")
+        low = xf[(xf["Pe"] >= 1) & (xf["Pe"] <= 10)]
+        design = np.column_stack([np.log(low["Pe"]), np.ones(len(low))])
+        (slope, intercept), *_ = np.linalg.lstsq(design, np.log(low["x_f"] / low["beta"]),
+                                                 rcond=None)
         lines = [line for line in saved[0][1].axes[0].get_lines()
                  if line.get_label().startswith("fit")]
         self.assertEqual(len(lines), 1)
         pe, y = lines[0].get_data()
         self.assertEqual((pe.min(), pe.max()), (1.0, 10.0))
-        np.testing.assert_allclose(y, np.exp(fit["intercept"]) * pe ** fit["slope"])
+        np.testing.assert_allclose(y, np.exp(intercept) * pe ** slope)
 
 
 class Figure7Test(unittest.TestCase):
@@ -92,9 +110,10 @@ class Figure7Test(unittest.TestCase):
         fig = script("fig_Pe1000")
         calls = []
         profile = fig.profile
-        saved = run_main(fig, profile=lambda args, figure, rid, time:
+        saved = run_main(self, fig, profile=lambda args, figure, rid, time:
                          calls.append((figure, rid, time)) or profile(args, figure, rid, time))
-        self.assertEqual(calls, [("fig-Pe1000", rid, 30.0) for rid, _beta in fig.CASES])
+        self.assertEqual(calls, [("fig-Pe1000", "b0.1-pe1000-th20", 30.0),
+                                 ("fig-Pe1000", "b0.5-pe1000-th20", 30.0)])
         self.assertEqual([name for name, _ in saved], ["fig-Pe1000"])
 
 
