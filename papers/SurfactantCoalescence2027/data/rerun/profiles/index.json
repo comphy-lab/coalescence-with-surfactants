@@ -1,0 +1,232 @@
+{
+ "profiles/fig-Pe1000/b0.1-pe1000-th20_t10.csv": {
+  "output_time": 10.0,
+  "requested_time": 10.0,
+  "run_id": "b0.1-pe1000-th20"
+ },
+ "profiles/fig-Pe1000/b0.5-pe1000-th20_t10.csv": {
+  "output_time": 10.0,
+  "requested_time": 10.0,
+  "run_id": "b0.5-pe1000-th20"
+ },
+ "profiles/fig-Pe1000_snapshots/b0.1-pe1000-th20_t10.csv": {
+  "output_time": 10.0,
+  "requested_time": 10.0,
+  "run_id": "b0.1-pe1000-th20"
+ },
+ "profiles/fig-Pe1000_snapshots/b0.1-pe1000-th20_t30.csv": {
+  "output_time": 30.0,
+  "requested_time": 30.0,
+  "run_id": "b0.1-pe1000-th20"
+ },
+ "profiles/fig-Pe1000_snapshots/b0.1-pe1000-th20_t5.csv": {
+  "output_time": 5.0,
+  "requested_time": 5.0,
+  "run_id": "b0.1-pe1000-th20"
+ },
+ "profiles/fig-Pe1000_snapshots/b0.5-pe1000-th20_t20.csv": {
+  "output_time": 20.0,
+  "requested_time": 20.0,
+  "run_id": "b0.5-pe1000-th20"
+ },
+ "profiles/fig-Pe1000_snapshots/b0.5-pe1000-th20_t5.csv": {
+  "output_time": 5.0,
+  "requested_time": 5.0,
+  "run_id": "b0.5-pe1000-th20"
+ },
+ "profiles/fig-Pe1000_snapshots/b0.5-pe1000-th20_t80.csv": {
+  "output_time": 80.0,
+  "requested_time": 80.0,
+  "run_id": "b0.5-pe1000-th20"
+ },
+ "profiles/fig-earlyTime/b0.1-pe1-th20_t0.1.csv": {
+  "output_time": 0.1,
+  "requested_time": 0.1,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTime/b0.1-pe1-th20_t10.csv": {
+  "output_time": 10.0,
+  "requested_time": 10.0,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t10.csv": {
+  "output_time": 10.0,
+  "requested_time": 10.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t11.csv": {
+  "output_time": 11.0,
+  "requested_time": 11.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t12.csv": {
+  "output_time": 12.0,
+  "requested_time": 12.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t13.csv": {
+  "output_time": 13.0,
+  "requested_time": 13.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t14.csv": {
+  "output_time": 14.0,
+  "requested_time": 14.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t15.csv": {
+  "output_time": 15.0,
+  "requested_time": 15.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t4.csv": {
+  "output_time": 4.0,
+  "requested_time": 4.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t5.csv": {
+  "output_time": 5.0,
+  "requested_time": 5.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t6.csv": {
+  "output_time": 6.0,
+  "requested_time": 6.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t7.csv": {
+  "output_time": 7.0,
+  "requested_time": 7.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t8.csv": {
+  "output_time": 8.0,
+  "requested_time": 8.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th10_t9.csv": {
+  "output_time": 9.0,
+  "requested_time": 9.0,
+  "run_id": "b0.1-pe1-th10"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.1.csv": {
+  "output_time": 1.1,
+  "requested_time": 1.1,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.2.csv": {
+  "output_time": 1.2000000000000002,
+  "requested_time": 1.2,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.3.csv": {
+  "output_time": 1.3,
+  "requested_time": 1.3,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.4.csv": {
+  "output_time": 1.4000000000000001,
+  "requested_time": 1.4,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.5.csv": {
+  "output_time": 1.5,
+  "requested_time": 1.5,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.6.csv": {
+  "output_time": 1.6,
+  "requested_time": 1.6,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.7.csv": {
+  "output_time": 1.7000000000000002,
+  "requested_time": 1.7,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.8.csv": {
+  "output_time": 1.8,
+  "requested_time": 1.8,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.9.csv": {
+  "output_time": 1.9000000000000001,
+  "requested_time": 1.9,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t1.csv": {
+  "output_time": 1.0,
+  "requested_time": 1.0,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-earlyTimeCollapse/b0.1-pe1-th20_t2.csv": {
+  "output_time": 2.0,
+  "requested_time": 2.0,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-shock/b0.1-pe1000000-th20_t10.csv": {
+  "output_time": 10.0,
+  "requested_time": 10.0,
+  "run_id": "b0.1-pe1000000-th20"
+ },
+ "profiles/fig-shock/b0.1-pe1000000-th20_t100.csv": {
+  "output_time": 100.0,
+  "requested_time": 100.0,
+  "run_id": "b0.1-pe1000000-th20"
+ },
+ "profiles/fig-shock/b0.1-pe1000000-th20_t20.csv": {
+  "output_time": 20.0,
+  "requested_time": 20.0,
+  "run_id": "b0.1-pe1000000-th20"
+ },
+ "profiles/fig-tbl/b0.1-pe1-th20_t10.csv": {
+  "output_time": 10.0,
+  "requested_time": 10.0,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-tbl/b0.1-pe1-th20_t15.csv": {
+  "output_time": 15.0,
+  "requested_time": 15.0,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-tbl/b0.1-pe1-th20_t20.csv": {
+  "output_time": 20.0,
+  "requested_time": 20.0,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-tbl/b0.1-pe1-th20_t25.csv": {
+  "output_time": 25.0,
+  "requested_time": 25.0,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-tbl/b0.1-pe1-th20_t5.csv": {
+  "output_time": 5.0,
+  "requested_time": 5.0,
+  "run_id": "b0.1-pe1-th20"
+ },
+ "profiles/fig-travelling/b0.5-peinf-th20-hp0.001_t0.csv": {
+  "output_time": 0.0,
+  "requested_time": 0.0,
+  "run_id": "b0.5-peinf-th20-hp0.001"
+ },
+ "profiles/fig-travelling/b0.5-peinf-th20-hp0.001_t100.csv": {
+  "output_time": 100.0,
+  "requested_time": 100.0,
+  "run_id": "b0.5-peinf-th20-hp0.001"
+ },
+ "profiles/fig-travelling/b0.5-peinf-th20-hp0.001_t40.csv": {
+  "output_time": 40.0,
+  "requested_time": 40.0,
+  "run_id": "b0.5-peinf-th20-hp0.001"
+ },
+ "profiles/fig-vorticity/b0.1-pe1000-th20_t30.csv": {
+  "output_time": 30.0,
+  "requested_time": 30.0,
+  "run_id": "b0.1-pe1000-th20"
+ },
+ "profiles/fig-vorticity/b0.5-pe1000-th20_t30.csv": {
+  "output_time": 30.0,
+  "requested_time": 30.0,
+  "run_id": "b0.5-pe1000-th20"
+ }
+}
