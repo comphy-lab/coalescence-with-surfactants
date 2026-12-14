@@ -25,8 +25,8 @@ Commands are run from this folder. `<run-root>` holds one folder per run id.
 |---|---|---|
 | run one case | `./run_t<T>.sh <run-root> <run-id>` | `<run-root>/<run-id>/` |
 | per-run series | `python ../../postProcess/reduce_run.py <run-root>/<run-id> cases/<run-id>.json --compress` | `<run-root>/<run-id>/series.csv` |
-| reduce campaign | `make reduce RUN_ROOT=<run-root>` | `data/rerun/` |
-| one figure | `cd figure-scripts && python fig_<name>.py` | `output/<name>.pdf` |
+| reduce campaign | `make reduce RUN_ROOT=<run-root> [EXCLUDE='RUN_ID=REASON']` (the committed data leave out the check run `b0.5-peinf-th20`; see `README.md`) | `data/rerun/` |
+| one figure | `cd figure-scripts && python fig_<name>.py` | the `output/` file in the figure's row |
 | quoted numbers | `make results` | `output/results.json` |
 | estimators on the submitted data | `make published-check` | `output/results-published.json` |
 
