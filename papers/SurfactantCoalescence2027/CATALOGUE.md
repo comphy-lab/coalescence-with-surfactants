@@ -88,15 +88,25 @@ continuity and vorticity \(\omega = \partial_x p\,(z-h) - \beta\,\partial_x\Gamm
 | \(\widetilde{M}_c \approx 1.0\)–\(1.5\) | §4.2 | the reduced Marangoni number \(3\beta\Gamma_0/[2(1-\beta\Gamma_0/2)\theta^2]\) of Karpitschka et al. (2014) at the two ends of the excursion bracket of \(\beta_c\), θ = 20° | `results.py: reduced_marangoni` | `reduced_marangoni_c` |
 | \(\chi \approx 0.18\) for the snapshot of figure 7(e) (\(\beta = 0.1\)); \(\chi_{\max} \approx 0.18\) at \(Pe = 1000\) (figure 8) | §4.3 | \(\chi(t)\) for \(\beta = 0.1\), \(Pe = 1000\) at \(t = 10\), and its maximum over \(t \le 100\) with the time of the maximum, reported separately | `results.py: chi_quoted_check` | `chi_beta0.1_pe1000` |
 | Velocity reversal at \(x \simeq 0.2\), local maximum of \(\Gamma\) and two-lobed \(T\) for \(\beta = 0.1\); one-signed \(u_s\) and \(T\), monotonic \(\Gamma\) for \(\beta = 0.5\) | §4.3, figure 7 | at \(Pe = 1000\), \(t = 10\) (the t = 10 export of `profiles/fig-Pe1000/`), within \(|x| < 1\): zeros of \(u_s\), interior maxima of \(\Gamma\), sign changes of \(T\), and \(\chi\) | `results.py: snapshot` | `snapshot_t10` |
-| Mesh, domain and precursor sensitivity (< 0.05 %, < 2 %, < 3 %); mesh independence of the high-\(Pe\) front position and gradient | §2.2 | relative RMS and maximum differences of \(h_0(t)\), \(x_0(t)\) from the baseline, relative differences of \(x_f\), of the front position (first node right of the neck with \(\Gamma < 10^{-3}\)) and of \(\max|\partial_x\Gamma|\) over \(|x| \le 1\) at the last output, for (β, Pe) = (0.1, 1) and (0.3, 1000) at θ = 20° | `../../verificationCases/numerical-sensitivity/compare.py` | printed table; see that folder's README |
 | \(h_\infty\) of figure 12 | figure 12 | the figure run is at \(h_\infty = 10^{-3}\); the check run `b0.5-peinf-th20` at \(10^{-4}\) is listed in `campaign.csv`. A check run can be left out with `make reduce RUN_ROOT=<run-root> EXCLUDE='RUN_ID=REASON'`; excluded check runs and their reasons are listed in `revision.json` | `reduce_campaign.py` | `revision.json: excluded` |
 
 `make results` applies the estimators in `results.py` to the rerun data and
 `make published-check` applies them to `data/published/`, so that each estimator can be
-checked against the submitted curves; it runs every `results.py` estimator except
-`clean_limit` and `snapshot_t10`, whose inputs are not in the archive. The sensitivity
-comparison and the figure-12 check have their own commands (see their rows). Both report the computed values as they are; the table maps each
-quoted number to its estimator and does not by itself confirm the quoted value.
+checked against the submitted curves; `make published-check` runs every `results.py`
+estimator except `clean_limit` and `snapshot_t10`, whose inputs are not in the archive.
+Both write the computed values as they are. The table maps each quoted number to its
+estimator and does not by itself confirm the quoted value. The figure-12 check is
+recorded by the reducer (its row above); the numerical-sensitivity comparison has its own
+section below.
+
+## Numerical sensitivity
+
+`../../verificationCases/numerical-sensitivity/` compares runs of two cases,
+(β, Pe) = (0.1, 1) and (0.3, 1000) at θ = 20°, in which one numerical parameter (initial
+mesh, domain length or precursor thickness) differs from the production options. Its
+README lists the comparisons and the differences `compare.py` computes; the command is
+`python compare.py <run-root> [--csv <file>]` from that folder, and it is not part of the
+`make` targets here.
 
 ## Data from the submitted figures
 
