@@ -193,8 +193,18 @@ def bracket(lower: list[float], upper: list[float]) -> list[float | None]:
 
 def low_pe_fit(xf: pd.DataFrame) -> dict:
     """Least-squares fit log(x_f/beta) = intercept + slope log(Pe) to every point with
-    XF_LOW_PE[0] <= Pe <= XF_LOW_PE[1], all beta pooled (natural logarithms)."""
+    XF_LOW_PE[0] <= Pe <= XF_LOW_PE[1], all beta pooled (natural logarithms).
+
+    Raises ValueError, naming the runs, when an x_f in the range is not positive and
+    finite, and when fewer than two points lie in the range.
+    """
     low = xf[(xf["Pe"] >= XF_LOW_PE[0]) & (xf["Pe"] <= XF_LOW_PE[1])]
+    bad = low[~(np.isfinite(low["x_f"]) & (low["x_f"] > 0))]
+    if len(bad):
+        raise ValueError("low-Pe fit undefined: x_f is not positive for "
+                         + ", ".join(bad["run_id"].astype(str)))
+    if len(low) < 2:
+        raise ValueError(f"low-Pe fit undefined: {len(low)} point(s) in {list(XF_LOW_PE)}")
     slope, intercept = np.polyfit(np.log(low["Pe"]), np.log(low["x_f"] / low["beta"]), 1)
     return {"slope": float(slope), "intercept": float(intercept), "points": int(len(low)),
             "pe_range": list(XF_LOW_PE)}

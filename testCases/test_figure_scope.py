@@ -72,6 +72,17 @@ class Figure5Test(unittest.TestCase):
         self.assertGreater(fit["points"], 2)
         self.assertEqual(fit["pe_range"], [1.0, 10.0])
 
+    def test_the_fit_refuses_a_non_positive_x_f_and_names_the_run(self) -> None:
+        import pandas as pd
+        fig = script("fig_xfVSPe")
+        xf = pd.read_csv(PAPER / "data" / "rerun" / "xf.csv")
+        row = xf.index[(xf["Pe"] >= 1) & (xf["Pe"] <= 10)][0]
+        for value in (0.0, float("nan")):
+            broken = xf.copy()
+            broken.loc[row, "x_f"] = value
+            with self.assertRaisesRegex(ValueError, xf.loc[row, "run_id"]):
+                fig.low_pe_fit(broken)
+
     def test_main_draws_the_fit_to_the_rerun_table(self) -> None:
         import pandas as pd
         fig = script("fig_xfVSPe")
