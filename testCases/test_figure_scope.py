@@ -29,6 +29,23 @@ def catalogue_row(figure: int) -> str:
     return rows[0]
 
 
+class Figure5Test(unittest.TestCase):
+    def test_the_panel_plots_the_rerun_table_with_a_fit_to_it(self) -> None:
+        import pandas as pd
+        fig = script("fig_xfVSPe")
+        self.assertIn("data/rerun/xf.csv", fig.__doc__.splitlines()[0])
+        self.assertNotIn("table(args, \"xf_vs_Pe", (SCRIPTS / "fig_xfVSPe.py").read_text())
+        row = catalogue_row(5)
+        self.assertIn("`xf.csv`", row)
+        self.assertIn("not plotted", row)
+        xf = pd.read_csv(PAPER / "data" / "rerun" / "xf.csv")
+        fit = fig.low_pe_fit(xf)
+        low = xf[(xf["Pe"] >= 1) & (xf["Pe"] <= 10)]
+        self.assertEqual(fit["points"], len(low))
+        self.assertGreater(fit["points"], 2)
+        self.assertEqual(fit["pe_range"], [1.0, 10.0])
+
+
 class Figure7Test(unittest.TestCase):
     def test_script_catalogue_and_data_use_one_time(self) -> None:
         fig = script("fig_Pe1000")

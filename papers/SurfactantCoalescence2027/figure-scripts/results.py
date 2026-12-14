@@ -22,7 +22,8 @@ before it is applied to the rerun. Keys of the output:
   1.5 log(t - t_0))) over all runs pooled.
 * ``x0_prefactor_fixed_window``: C from the same expression with c_v = V/3, no time shift,
   pooled over 1 <= t <= 10.
-* ``xf``: slope of log(x_f/beta) against log Pe for Pe <= 10, all beta; and for each beta
+* ``xf``: the least-squares fit of log(x_f/beta) against log Pe to every point with
+  1 <= Pe <= 10, all beta pooled (``low_pe_fit``: slope, intercept, points); and for each beta
   whether x_f falls in a sustained way above Pe = 50: x_f at the largest Pe is more than
   ``DOWNTURN`` below the largest x_f for Pe >= 50.
 * ``chi``: for each beta, ``cancelling`` when chi_max >= ``CHI_ONE_SIGNED`` at some Pe,
@@ -57,7 +58,7 @@ from coalescence_surfactants.analysis import cancellation, marangoni_stress, sur
 
 H0_WINDOW = (0.5, 5.0)
 X0_WINDOW = (1.0, 10.0)
-XF_LOW_PE_MAX = 10.0
+XF_LOW_PE = (1.0, 10.0)
 DOWNTURN = 0.10
 CHI_ONE_SIGNED = 0.01
 COLLAPSE_WINDOW = (0.3, 30.0)
@@ -190,14 +191,23 @@ def bracket(lower: list[float], upper: list[float]) -> list[float | None]:
     return [low, high]
 
 
+def low_pe_fit(xf: pd.DataFrame) -> dict:
+    """Least-squares fit log(x_f/beta) = intercept + slope log(Pe) to every point with
+    XF_LOW_PE[0] <= Pe <= XF_LOW_PE[1], all beta pooled (natural logarithms)."""
+    low = xf[(xf["Pe"] >= XF_LOW_PE[0]) & (xf["Pe"] <= XF_LOW_PE[1])]
+    slope, intercept = np.polyfit(np.log(low["Pe"]), np.log(low["x_f"] / low["beta"]), 1)
+    return {"slope": float(slope), "intercept": float(intercept), "points": int(len(low)),
+            "pe_range": list(XF_LOW_PE)}
+
+
 def xf_results(xf: pd.DataFrame) -> dict:
-    low = xf[xf["Pe"] <= XF_LOW_PE_MAX]
-    slope = float(np.polyfit(np.log(low["Pe"]), np.log(low["x_f"] / low["beta"]), 1)[0])
+    fit = low_pe_fit(xf)
     falling, rising = [], []
     for beta, group in xf.groupby("beta"):
         high = group[group["Pe"] >= 50].sort_values("Pe")["x_f"].to_numpy()
         (falling if high[-1] < (1 - DOWNTURN) * high.max() else rising).append(float(beta))
-    return {"low_pe_slope": slope, "low_pe_points": int(len(low)), "downturn": DOWNTURN,
+    return {"low_pe_fit": fit, "low_pe_slope": fit["slope"], "low_pe_points": fit["points"],
+            "downturn": DOWNTURN,
             "falling_beta": falling, "rising_beta": rising}
 
 
