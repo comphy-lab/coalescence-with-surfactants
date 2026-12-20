@@ -1,0 +1,27 @@
+{
+  "schema": "pyoomph-case-v1",
+  "case_id": "b0.25-pe10-th20",
+  "geometry": {
+    "kind": "planar",
+    "coordinates": [
+      "x",
+      "y"
+    ],
+    "frame": "laboratory"
+  },
+  "nondimensionalization": {
+    "length": "drop contact radius L",
+    "time": "visco-capillary time L mu / sigma_0",
+    "pressure": "sigma_0 / L",
+    "surface_concentration": "reference coverage Gamma_ref",
+    "surface_tension": "clean surface tension sigma_0"
+  },
+  "physics": {
+    "problem": "sessile-drop-coalescence-insoluble-surfactant",
+    "beta": 0.25,
+    "Pe": 10.0,
+    "Gamma0": 0.8,
+    "theta_deg": 20.0,
+    "precursor_thickness": 0.0001
+  }
+}

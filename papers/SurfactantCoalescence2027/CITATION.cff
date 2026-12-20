@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use these data or scripts, please cite the paper."
+title: "Sessile-drop coalescence with surfactants: reproduction materials"
+type: dataset
+authors:
+  - family-names: Talukdar
+    given-names: Jnandeep
+  - family-names: Rocha
+    given-names: Duarte
+  - family-names: Diddens
+    given-names: Christian
+  - family-names: Snoeijer
+    given-names: Jacco H.
+  - family-names: Lohse
+    given-names: Detlef
+  - family-names: Sanjay
+    given-names: Vatsal
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Sessile-drop coalescence with surfactants"
+  authors:
+    - family-names: Talukdar
+      given-names: Jnandeep
+    - family-names: Rocha
+      given-names: Duarte
+    - family-names: Diddens
+      given-names: Christian
+    - family-names: Snoeijer
+      given-names: Jacco H.
+    - family-names: Lohse
+      given-names: Detlef
+    - family-names: Sanjay
+      given-names: Vatsal
+  journal: "Journal of Fluid Mechanics"
+  status: submitted
