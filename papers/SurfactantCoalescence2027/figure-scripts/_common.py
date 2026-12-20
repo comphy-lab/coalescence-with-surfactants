@@ -1,7 +1,6 @@
 """Shared helpers for the figure scripts: styling, reduced-data access and film rendering.
 
-The figure scripts read only the curve-level files written by ``reduce_campaign.py``
-(default ``data/rerun/``); run folders are checked there, not here.
+Figure 5(b) uses a separate peak table. The remaining figures read the campaign reduction.
 """
 
 from __future__ import annotations
@@ -56,10 +55,10 @@ def style() -> None:
     })
 
 
-def save(fig, args: argparse.Namespace, name: str) -> Path:
+def save(fig, args: argparse.Namespace, name: str, *, pad: float = 0.05) -> Path:
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{name}.pdf"
-    fig.savefig(path, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(path, bbox_inches="tight", pad_inches=pad)
     plt.close(fig)
     print(path)
     return path

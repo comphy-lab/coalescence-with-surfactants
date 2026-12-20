@@ -5,7 +5,7 @@ D. Rocha, C. Diddens, J. H. Snoeijer, D. Lohse and V. Sanjay; submitted to the *
 Fluid Mechanics*). [`CATALOGUE.md`](CATALOGUE.md) maps every figure and every quoted
 number to its runs, code, command and output, and labels each figure by scope: rerun at
 the stated parameters, rerun with a stated different parameter, generated subset,
-archived reference data, or hand-drawn and not rerunnable.
+selected measurements, archived reference data, or hand-drawn and not rerunnable.
 
 ## Layout
 
@@ -14,14 +14,22 @@ archived reference data, or hand-drawn and not rerunnable.
 | `campaign.py`, `campaign.csv`, `cases/` | the campaign case list: run id, physics, run script and the figures or checks each run feeds |
 | `run_t{20,100,250,500,1000}.sh` | production options; each takes `<run-root> <run-id>` and writes `<run-root>/<run-id>/` |
 | `reduce_campaign.py` | checks every run and writes the curve-level data in `data/rerun/` |
-| `data/rerun/` | reduced data from the rerun; `data/published/` the archived reduced data behind the submitted figures, where kept |
+| `data/figure5b/peaks.csv` | selected geometric neck maxima for figure 5(b), independent of the short campaign |
+| `data/rerun/` | reduced data from the rerun; `data/published/` the historical comparison data |
 | `figure-scripts/` | one script per regenerated figure (panels and scope in `CATALOGUE.md`), `results.py` for the quoted numbers, `_common.py` shared helpers |
 | `output/` | rendered figures and `results.json` (ignored) |
 
 ## Reproducing
 
+From this directory, use `make fig_xfVSPe` for figure 5(b) and `make fig_Pe1000`
+for figure 7. These targets render the committed measurements with the environment
+in step 1. The first target uses the [selected peaks](data/README.md) on the longer
+domains. Steps 2 and 3 rebuild the original campaign, including the earlier
+100-time-unit comparison. They cannot reconstruct the selected peaks from raw
+histories. The two reductions share a parameter grid and have separate inputs.
+
 1. Build the pinned environment from the repository's `pyproject.toml` and `uv.lock`.
-   Rendering the figures also needs a system LaTeX installation (`latex` with `amsmath`
+   Rendering the figures also needs a system LaTeX installation (`latex` with `amsmath` and `lmodern`
    and the Computer Modern Type 1 fonts), which the Python environment does not provide;
    `make render-check` confirms it works before any run is started.
 2. From this folder, with the environment's `python` first on `PATH`, run every campaign
@@ -51,7 +59,7 @@ archived reference data, or hand-drawn and not rerunnable.
 
    Without `EXCLUDE`, `make reduce` requires the check run to have completed.
 
-`make figures` alone re-renders from the committed `data/rerun/`. `make check` confirms
+`make figures` alone re-renders from the committed tables and profiles. `make check` confirms
 that `cases/` and `campaign.csv` match `campaign.py`.
 
 Data are released under CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)).

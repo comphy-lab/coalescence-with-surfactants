@@ -4,9 +4,11 @@
     python results.py [--data data/rerun] [--out output]     # the rerun -> results.json
     python results.py --published [--out output]             # data/published -> results-published.json
 
-``--published`` applies the same estimators to the data behind the submitted figures
+``--published`` applies the same estimators to the historical reduced data
 (``data/published/``), so that each estimator can be checked against the quoted value
-before it is applied to the rerun. Keys of the output:
+before it is applied to the rerun. The --data option selects the campaign reduction.
+The excursion series is always read separately from data/figure5b/peaks.csv unless
+--published is requested. Keys of the output:
 
 * ``c_v_clean``: V/3 with V = 0.818809 from Hernandez-Sanchez et al. (2012), taken as
   given, not recomputed.
@@ -22,10 +24,10 @@ before it is applied to the rerun. Keys of the output:
   1.5 log(t - t_0))) over all runs pooled.
 * ``x0_prefactor_fixed_window``: C from the same expression with c_v = V/3, no time shift,
   pooled over 1 <= t <= 10.
-* ``xf``: the least-squares fit of log(x_f/beta) against log Pe to every point with
-  1 <= Pe <= 10, all beta pooled (``low_pe_fit``: slope, intercept, points); and for each beta
-  whether x_f falls in a sustained way above Pe = 50: x_f at the largest Pe is more than
-  ``DOWNTURN`` below the largest x_f for Pe >= 50.
+* xf: for each beta, determine whether x_f falls above Pe = 50. The final
+  figure 5(b) measurements come from data/figure5b/peaks.csv. The comparison
+  with --published uses the historical table. A downturn means that x_f at the
+  largest Pe is more than DOWNTURN below the largest x_f for Pe >= 50.
 * ``chi``: for each beta, ``cancelling`` when chi_max >= ``CHI_ONE_SIGNED`` at some Pe,
   ``one_signed`` when every chi_max is defined and below it, otherwise ``undetermined``.
 * ``beta_c``: the bracket from each criterion, [largest beta of the first class,
@@ -36,10 +38,10 @@ before it is applied to the rerun. Keys of the output:
 * ``collapse_residual``: for the low-Pe runs, h0 / (c_v (1 - beta Gamma0/2) theta^4 t) - 1 on
   ``COLLAPSE_WINDOW``, with c_v = V/3: per run the largest and median magnitude and the
   fraction of samples within ``COLLAPSE_TOLERANCE``.
-* ``chi_beta0.1_pe1000``: chi(t) for beta = 0.1, Pe = 1000 at t = 10 (the time of the
-  snapshot for which the text quotes chi), and its maximum over t <= 100 with the time of
+* ``chi_beta0.1_pe1000``: chi(t) for beta = 0.1, Pe = 1000 at t = 10 and at the
+  figure 7 snapshot time t = 30, and its maximum over t <= 100 with the time of
   the maximum, beside the quoted value.
-* ``snapshot_t10`` (rerun only): for beta = 0.1 and 0.5 at Pe = 1000, t = 10, the zeros of
+* ``snapshot_t10`` and ``snapshot_t30`` (rerun only): for beta = 0.1 and 0.5 at Pe = 1000, the zeros of
   u_s, the interior maxima of Gamma and the sign changes of T within |x| < 1, and chi.
 
 Undefined values (for example chi of a profile that does not span [-1, 1]) are written as
@@ -54,17 +56,17 @@ import numpy as np
 import pandas as pd
 
 from _common import C_V_CLEAN, GAMMA0, PAPER, arguments, campaign, profile, table
+from excursions import read_peaks
 from coalescence_surfactants.analysis import cancellation, marangoni_stress, surface_velocity
 
 H0_WINDOW = (0.5, 5.0)
 X0_WINDOW = (1.0, 10.0)
-XF_LOW_PE = (1.0, 10.0)
 DOWNTURN = 0.10
 CHI_ONE_SIGNED = 0.01
 COLLAPSE_WINDOW = (0.3, 30.0)
 COLLAPSE_TOLERANCE = 0.10
 THETA_SWEEP_DEG = 20.0
-CHI_QUOTED_T10 = 0.18
+CHI_QUOTED_T30 = 0.18
 # Last time used per low-Pe run by the submitted estimator (its plot_config end indices).
 LEGACY_END = {"b0.8-pe1-th10": 300.0, "b0.8-pe10-th10": 300.0, "b0.5-pe1-th10": 300.0,
               "b0.5-pe10-th10": 300.0, "b0.8-pe1-th20": 42.0, "b0.8-pe10-th20": 55.0,
@@ -167,8 +169,11 @@ def chi_quoted_check(t: np.ndarray, chi: np.ndarray) -> dict:
     keep = t <= 100 + 1e-9
     t, chi = t[keep], chi[keep]
     i10 = int(np.argmin(np.abs(t - 10.0)))
+    i30 = int(np.argmin(np.abs(t - 30.0)))
     imax = int(np.nanargmax(chi))
-    return {"quoted": CHI_QUOTED_T10, "t_nearest_10": float(t[i10]), "chi_at_t10": float(chi[i10]),
+    return {"quoted": CHI_QUOTED_T30,
+            "t_nearest_30": float(t[i30]), "chi_at_t30": float(chi[i30]),
+            "t_nearest_10": float(t[i10]), "chi_at_t10": float(chi[i10]),
             "chi_max": float(chi[imax]), "t_chi_max": float(t[imax])}
 
 
@@ -191,33 +196,12 @@ def bracket(lower: list[float], upper: list[float]) -> list[float | None]:
     return [low, high]
 
 
-def low_pe_fit(xf: pd.DataFrame) -> dict:
-    """Least-squares fit log(x_f/beta) = intercept + slope log(Pe) to every point with
-    XF_LOW_PE[0] <= Pe <= XF_LOW_PE[1], all beta pooled (natural logarithms).
-
-    Raises ValueError, naming the runs, when an x_f in the range is not positive and
-    finite, and when fewer than two points lie in the range.
-    """
-    low = xf[(xf["Pe"] >= XF_LOW_PE[0]) & (xf["Pe"] <= XF_LOW_PE[1])]
-    bad = low[~(np.isfinite(low["x_f"]) & (low["x_f"] > 0))]
-    if len(bad):
-        raise ValueError("low-Pe fit undefined: x_f is not positive for "
-                         + ", ".join(bad["run_id"].astype(str)))
-    if len(low) < 2:
-        raise ValueError(f"low-Pe fit undefined: {len(low)} point(s) in {list(XF_LOW_PE)}")
-    slope, intercept = np.polyfit(np.log(low["Pe"]), np.log(low["x_f"] / low["beta"]), 1)
-    return {"slope": float(slope), "intercept": float(intercept), "points": int(len(low)),
-            "pe_range": list(XF_LOW_PE)}
-
-
 def xf_results(xf: pd.DataFrame) -> dict:
-    fit = low_pe_fit(xf)
     falling, rising = [], []
     for beta, group in xf.groupby("beta"):
         high = group[group["Pe"] >= 50].sort_values("Pe")["x_f"].to_numpy()
         (falling if high[-1] < (1 - DOWNTURN) * high.max() else rising).append(float(beta))
-    return {"low_pe_fit": fit, "low_pe_slope": fit["slope"], "low_pe_points": fit["points"],
-            "downturn": DOWNTURN,
+    return {"points": len(xf), "downturn": DOWNTURN,
             "falling_beta": falling, "rising_beta": rising}
 
 
@@ -253,10 +237,10 @@ def sign_changes(x: np.ndarray, y: np.ndarray) -> list[float]:
     return out
 
 
-def snapshot(args) -> list[dict]:
+def snapshot(args, time: float) -> list[dict]:
     rows = []
     for rid, beta in (("b0.1-pe1000-th20", 0.1), ("b0.5-pe1000-th20", 0.5)):
-        prof = profile(args, "fig-Pe1000", rid, 10.0)
+        prof = profile(args, "fig-Pe1000", rid, time)
         inside = np.abs(prof.x) < 1
         _, _, u_s = surface_velocity(prof, beta)
         T = marangoni_stress(prof, beta)
@@ -294,9 +278,10 @@ def main() -> None:
     if published:
         neck, xf_table, chi_table, chi_t = published_tables()
     else:
-        neck, xf_table, chi_table, chi_t = (table(args, "lowpe_neck.csv"), table(args, "xf.csv"),
+        neck, xf_table, chi_table, chi_t = (table(args, "lowpe_neck.csv"), read_peaks(),
                                             table(args, "chi_max.csv"), table(args, "chi_beta0.1.csv"))
     xf, chi = xf_results(xf_table), chi_results(chi_table)
+    xf["source"] = "published/xf_vs_Pe.csv" if published else "figure5b/peaks.csv"
     beta_c_xf = bracket(xf["falling_beta"], xf["rising_beta"])
     pe1000 = chi_t[chi_t["Pe"] == 1000].sort_values("t")
     result = {
@@ -317,7 +302,8 @@ def main() -> None:
     }
     if not published:
         result["clean_limit"] = growth_slopes(table(args, "clean_neck.csv"))
-        result["snapshot_t10"] = snapshot(args)
+        result["snapshot_t10"] = snapshot(args, 10.0)
+        result["snapshot_t30"] = snapshot(args, 30.0)
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / ("results-published.json" if published else "results.json")
     path.write_text(json.dumps(jsonable(result), indent=1, allow_nan=False) + "\n")

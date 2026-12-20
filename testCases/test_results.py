@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+
+from unittest import mock
 
 import numpy as np
 
@@ -13,7 +17,25 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "papers" / "SurfactantCoalescenc
 sys.path.insert(0, str(SCRIPTS))
 SPEC = importlib.util.spec_from_file_location("results", SCRIPTS / "results.py")
 results = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(results)
+with mock.patch("matplotlib.use"):
+    SPEC.loader.exec_module(results)
+
+
+class FigureDataTest(unittest.TestCase):
+    def test_results_use_selected_excursions_and_both_snapshot_times(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+                sys, "argv", ["results.py", "--out", tmp]):
+            results.main()
+            output = json.loads((Path(tmp) / "results.json").read_text())
+        self.assertEqual(output["xf"]["source"], "figure5b/peaks.csv")
+        self.assertEqual(output["xf"]["points"], 136)
+        self.assertNotIn("low_pe_fit", output["xf"])
+        self.assertEqual(output["beta_c"]["from_xf"], [.1, .15])
+        for t in (10, 30):
+            snapshots = output[f"snapshot_t{t}"]
+            self.assertEqual([row["time"] for row in snapshots], [t, t])
+            self.assertAlmostEqual(snapshots[0]["chi"], output["chi_beta0.1_pe1000"][f"chi_at_t{t}"])
+        self.assertAlmostEqual(output["snapshot_t30"][0]["u_s_zeros"][0], .47, places=2)
 
 
 class SignChangesTest(unittest.TestCase):

@@ -19,6 +19,7 @@ def main() -> int:
         print("render check failed: no 'latex' executable on PATH", file=sys.stderr)
         return 1
     style()
+    plt.rcParams["text.latex.preamble"] += r"\usepackage{lmodern}"
     fig, ax = plt.subplots(figsize=(2, 2))
     ax.plot([0, 1], [0, 1])
     ax.set_xlabel(r"$\tfrac{c_v\beta\Gamma_0 Pe^{1/2}\theta^4}{3\sqrt{\pi}}$")
